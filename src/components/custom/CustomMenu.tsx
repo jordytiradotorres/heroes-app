@@ -15,13 +15,13 @@ export const CustomMenu = () => {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem className={cn(isActive("/") && "bg-slate-200", "p-2 rounded-md")}>
-          <NavigationMenuLink>
-            <Link to="/">Inicio</Link>
+          <NavigationMenuLink render={<Link to="/"/>}>
+            Inicio
           </NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem className={cn(isActive("/search") && "bg-slate-200", "p-2 rounded-md")}>
-          <NavigationMenuLink>
-            <Link to="/search">Buscar superheroes</Link>
+          <NavigationMenuLink render={<Link to="/search"/>}>
+            Buscar superheroes
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>

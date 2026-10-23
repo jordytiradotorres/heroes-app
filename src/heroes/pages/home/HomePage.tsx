@@ -1,4 +1,5 @@
-import {useState} from "react";
+import {useMemo} from "react";
+import {useSearchParams} from "react-router";
 import {useQuery} from "@tanstack/react-query";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs"
 import {CustomJumbotron} from "@/components/custom/CustomJumbotron.tsx";
@@ -9,15 +10,22 @@ import {CustomBreadcrumbs} from "@/components/custom/CustomBreadcrumbs.tsx";
 import {getHeroesByPageAction} from "@/heroes/actions/get-heroes-by-page.action.ts";
 
 export const HomePage = () => {
-  const [activeTab, setActiveTab] = useState<"all" | "favorites" | "heroes" | "villains">();
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const activeTab = searchParams.get("tab") ?? "all"
+  const page = searchParams.get("page") ?? "1"
+  const limit = searchParams.get("limit") ?? "6"
+
+  const selectedTab = useMemo(() => {
+    const validTabs = ["all", "favorites", "heroes", "villains"]
+    return validTabs.includes(activeTab) ? activeTab : 'all';
+  }, [activeTab]);
 
   const {data: heroesResponse} = useQuery({
-    queryKey: ["heroes"],
-    queryFn: () => getHeroesByPageAction(),
+    queryKey: ["heroes", "page", {page, limit}],
+    queryFn: () => getHeroesByPageAction(+page, +limit),
     staleTime: 1000 * 60 * 5 // 5 minutos
   })
-
-  console.log(heroesResponse)
 
   return (
     <>
@@ -32,22 +40,35 @@ export const HomePage = () => {
 
         <HeroStats/>
 
-        <Tabs value={activeTab} className="mb-8">
+        <Tabs value={selectedTab} className="mb-8">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="all"
-                         onClick={() => setActiveTab("all")}>
+                         onClick={() => setSearchParams((prev) => {
+                           prev.set("tab", "all")
+                           return prev
+                         })}>
               All Characters (16)
             </TabsTrigger>
             <TabsTrigger value="favorites" className="flex items-center gap-2"
-                         onClick={() => setActiveTab("favorites")}>
+                         onClick={() => setSearchParams((prev) => {
+                           prev.set("tab", "favorites")
+                           return prev
+                         })}>
               Favoritos
             </TabsTrigger>
             <TabsTrigger value="heroes"
-                         onClick={() => setActiveTab("all")}>
+                         onClick={() => setSearchParams((prev) => {
+                           prev.set("tab", "heroes")
+                           return prev
+                         })}>
               Heroes (12)
             </TabsTrigger>
             <TabsTrigger value="villains"
-                         onClick={() => setActiveTab("all")}>
+              // onClick={() => setSearchParams("?tab=villains")}>
+                         onClick={() => setSearchParams((prev) => {
+                           prev.set("tab", "villains")
+                           return prev
+                         })}>
               Villains (2)
             </TabsTrigger>
           </TabsList>
@@ -69,7 +90,9 @@ export const HomePage = () => {
           </TabsContent>
         </Tabs>
 
-        <CustomPagination totalPages={8}/>
+        <CustomPagination
+          totalPages={heroesResponse?.pages ?? 1}
+        />
       </>
     </>
   )

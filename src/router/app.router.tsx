@@ -1,5 +1,5 @@
 import {lazy, Suspense} from "react";
-import {createBrowserRouter} from "react-router";
+import {createBrowserRouter, Navigate} from "react-router";
 import {HomePage} from "@/heroes/pages/home/HomePage.tsx";
 import {HeroPage} from "@/heroes/pages/hero/HeroPage.tsx";
 import {AdminPage} from "@/admin/pages/AdminPage.tsx";
@@ -18,13 +18,17 @@ export const appRouter = createBrowserRouter([
         Component: HomePage
       },
       {
-        path: "heroes/1",
+        path: "heroes/:idSlug",
         Component: HeroPage
       },
       {
         path: "search",
         Component: SearchPage
       },
+      {
+        path: "*",
+        element: <Navigate to="/"/>
+      }
     ]
   },
   {

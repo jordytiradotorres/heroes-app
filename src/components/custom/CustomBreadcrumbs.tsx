@@ -22,8 +22,8 @@ export const CustomBreadcrumbs = ({currentPage, breadcrumbs = []}: CustomBreadcr
     <Breadcrumb className="my-5">
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <Link to="/">Inicio</Link>
+          <BreadcrumbLink render={<Link to="/"/>}>
+            Inicio
           </BreadcrumbLink>
         </BreadcrumbItem>
 
@@ -31,8 +31,8 @@ export const CustomBreadcrumbs = ({currentPage, breadcrumbs = []}: CustomBreadcr
           <div key={crumbs.label} className="flex items-center">
             <BreadcrumbItem>
               <BreadcrumbSeparator/>
-              <BreadcrumbLink>
-                <Link to={crumbs.to}>{crumbs.label}</Link>
+              <BreadcrumbLink render={<Link to={crumbs.to}/>}>
+                {crumbs.label}
               </BreadcrumbLink>
             </BreadcrumbItem>
           </div>
