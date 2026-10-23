@@ -1,13 +1,23 @@
+import {useState} from "react";
+import {useQuery} from "@tanstack/react-query";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs"
 import {CustomJumbotron} from "@/components/custom/CustomJumbotron.tsx";
 import {HeroStats} from "@/heroes/components/HeroStats.tsx";
 import {HeroGrid} from "@/heroes/components/HeroGrid.tsx";
-import {useState} from "react";
 import {CustomPagination} from "@/components/custom/CustomPagination.tsx";
 import {CustomBreadcrumbs} from "@/components/custom/CustomBreadcrumbs.tsx";
+import {getHeroesByPageAction} from "@/heroes/actions/get-heroes-by-page.action.ts";
 
 export const HomePage = () => {
   const [activeTab, setActiveTab] = useState<"all" | "favorites" | "heroes" | "villains">();
+
+  const {data: heroesResponse} = useQuery({
+    queryKey: ["heroes"],
+    queryFn: () => getHeroesByPageAction(),
+    staleTime: 1000 * 60 * 5 // 5 minutos
+  })
+
+  console.log(heroesResponse)
 
   return (
     <>
@@ -24,7 +34,10 @@ export const HomePage = () => {
 
         <Tabs value={activeTab} className="mb-8">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="all" onClick={() => setActiveTab("all")}>All Characters (16)</TabsTrigger>
+            <TabsTrigger value="all"
+                         onClick={() => setActiveTab("all")}>
+              All Characters (16)
+            </TabsTrigger>
             <TabsTrigger value="favorites" className="flex items-center gap-2"
                          onClick={() => setActiveTab("favorites")}>
               Favoritos
@@ -40,7 +53,7 @@ export const HomePage = () => {
           </TabsList>
           <TabsContent value="all">
             <h1>Todos los personajes</h1>
-            <HeroGrid/>
+            <HeroGrid heroes={heroesResponse?.heroes ?? []}/>
           </TabsContent>
           <TabsContent value="favorites">
             <h1>Favoritos</h1>
