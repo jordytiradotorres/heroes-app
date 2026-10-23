@@ -12,7 +12,7 @@ export const CustomMenu = () => {
   const isActive = (path: string) => pathname === path
 
   return (
-    <NavigationMenu>
+    <NavigationMenu className="py-5">
       <NavigationMenuList>
         <NavigationMenuItem className={cn(isActive("/") && "bg-slate-200", "p-2 rounded-md")}>
           <NavigationMenuLink render={<Link to="/"/>}>
