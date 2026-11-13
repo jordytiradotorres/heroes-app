@@ -10,15 +10,17 @@ import { useSearchParams } from "react-router";
 const SearchPage = () => {
   const [searchParams] = useSearchParams();
   const name = searchParams.get("name") ?? "";
+  const strength = Number(searchParams.get("strength") ?? "0");
 
   const { data: heroes = [] } = useQuery({
     queryKey: [
       "search",
       {
         name,
+        strength,
       },
     ],
-    queryFn: () => searchHerosAction({ name }),
+    queryFn: () => searchHerosAction({ name, strength }),
     staleTime: 1000 * 60 * 5,
   });
 
