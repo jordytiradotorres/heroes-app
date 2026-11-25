@@ -9,7 +9,6 @@ import type { Hero } from "../types/hero.interfaces";
 interface FavoriteHeroContext {
   favorites: Hero[];
   favoriteCount: number;
-
   isFavorite: (hero: Hero) => boolean;
   toggleFavorite: (hero: Hero) => void;
 }
