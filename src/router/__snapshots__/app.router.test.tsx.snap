@@ -1,0 +1,63 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`appRouter > should be configured as expected 1`] = `
+[
+  {
+    "Component": undefined,
+    "children": [
+      {
+        "Component": undefined,
+        "element": <HomePage />,
+        "id": "0-0",
+        "index": true,
+      },
+      {
+        "Component": undefined,
+        "children": undefined,
+        "element": <HeroPage />,
+        "id": "0-1",
+        "path": "heroes/:idSlug",
+      },
+      {
+        "Component": undefined,
+        "children": undefined,
+        "element": <UNDEFINED />,
+        "id": "0-2",
+        "path": "search",
+      },
+      {
+        "children": undefined,
+        "element": <Navigate
+          to="/"
+        />,
+        "id": "0-3",
+        "path": "*",
+      },
+    ],
+    "element": <HeroesLayout />,
+    "id": "0",
+    "path": "/",
+  },
+  {
+    "children": [
+      {
+        "Component": undefined,
+        "element": <AdminPage />,
+        "id": "1-0",
+        "index": true,
+      },
+    ],
+    "element": <React.Suspense
+      fallback={
+        <h1>
+          Cargando...
+        </h1>
+      }
+    >
+      <UNDEFINED />
+    </React.Suspense>,
+    "id": "1",
+    "path": "/admin",
+  },
+]
+`;
