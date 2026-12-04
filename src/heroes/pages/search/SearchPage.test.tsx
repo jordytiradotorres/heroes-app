@@ -19,6 +19,10 @@ vi.mock("@/heroes/components/HeroGrid", () => ({
   ),
 }));
 
+vi.mock("./ui/SearchControl", () => ({
+  SearchControl: () => <div data-testid="search-controls"></div>,
+}));
+
 const queryClient = new QueryClient();
 const renderSearchPage = (initialEntries: string[] = ["/"]) => {
   return render(

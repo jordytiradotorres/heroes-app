@@ -119,6 +119,7 @@ export const SearchControl = () => {
                   Minimum Strength: {selectedStrength}/10
                 </label>
                 <Slider
+                  role="slider"
                   defaultValue={[selectedStrength]}
                   onValueChange={(value) =>
                     setQueryParams("strength", value.toString())
