@@ -25,8 +25,12 @@ export const HeroPage = () => {
     return <h3>Cargando...</h3>;
   }
 
+  if (!hero) {
+    return <Navigate to="/" />;
+  }
+
   const totalPower =
-    hero?.strength + hero?.intelligence + hero?.speed + hero?.durability;
+    hero.strength + hero.intelligence + hero.speed + hero.durability;
   const averagePower = Math.round((totalPower / 4) * 10);
 
   const getStatusColor = (status: string) => {
@@ -63,8 +67,8 @@ export const HeroPage = () => {
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="relative">
               <img
-                src={hero?.image || "/placeholder.svg"}
-                alt={hero?.alias}
+                src={hero.image || "/placeholder.svg"}
+                alt={hero.alias}
                 width={200}
                 height={200}
                 className="rounded-full border-4 border-white/20 shadow-2xl"
@@ -79,27 +83,27 @@ export const HeroPage = () => {
             <div className="flex-1 text-center md:text-left">
               <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-4">
                 <Badge
-                  className={`${getCategoryColor(hero?.category)} text-white`}
+                  className={`${getCategoryColor(hero.category)} text-white`}
                 >
-                  {hero?.category}
+                  {hero.category}
                 </Badge>
-                <Badge className={`${getStatusColor(hero?.status)} text-white`}>
-                  {hero?.status}
+                <Badge className={`${getStatusColor(hero.status)} text-white`}>
+                  {hero.status}
                 </Badge>
                 <Badge
                   variant="secondary"
                   className="bg-white/20 text-white border-white/30"
                 >
-                  {hero?.universe}
+                  {hero.universe}
                 </Badge>
               </div>
 
               <h1 className="text-4xl md:text-6xl font-bold mb-2">
-                {hero?.alias}
+                {hero.alias}
               </h1>
-              <p className="text-xl text-blue-200 mb-4">{hero?.name}</p>
+              <p className="text-xl text-blue-200 mb-4">{hero.name}</p>
               <p className="text-lg text-gray-300 max-w-2xl">
-                {hero?.description}
+                {hero.description}
               </p>
             </div>
 
@@ -157,9 +161,9 @@ export const HeroPage = () => {
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Fuerza</h3>
                   <div className="text-3xl font-bold text-red-600 mb-2">
-                    {hero?.strength}
+                    {hero.strength}
                   </div>
-                  <Progress value={hero?.strength * 10} className="h-2" />
+                  <Progress value={hero.strength * 10} className="h-2" />
                 </CardContent>
               </Card>
 
@@ -173,9 +177,9 @@ export const HeroPage = () => {
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Inteligencia</h3>
                   <div className="text-3xl font-bold text-purple-600 mb-2">
-                    {hero?.intelligence}
+                    {hero.intelligence}
                   </div>
-                  <Progress value={hero?.intelligence * 10} className="h-2" />
+                  <Progress value={hero.intelligence * 10} className="h-2" />
                 </CardContent>
               </Card>
 
@@ -189,9 +193,9 @@ export const HeroPage = () => {
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Velocidad</h3>
                   <div className="text-3xl font-bold text-yellow-600 mb-2">
-                    {hero?.speed}
+                    {hero.speed}
                   </div>
-                  <Progress value={hero?.speed * 10} className="h-2" />
+                  <Progress value={hero.speed * 10} className="h-2" />
                 </CardContent>
               </Card>
 
@@ -205,9 +209,9 @@ export const HeroPage = () => {
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Resistencia</h3>
                   <div className="text-3xl font-bold text-green-600 mb-2">
-                    {hero?.durability}
+                    {hero.durability}
                   </div>
-                  <Progress value={hero?.durability * 10} className="h-2" />
+                  <Progress value={hero.durability * 10} className="h-2" />
                 </CardContent>
               </Card>
             </div>
@@ -222,40 +226,40 @@ export const HeroPage = () => {
                   <div className="flex items-center gap-4">
                     <div className="w-24 text-sm font-medium">Fuerza</div>
                     <div className="flex-1">
-                      <Progress value={hero?.strength * 10} className="h-4" />
+                      <Progress value={hero.strength * 10} className="h-4" />
                     </div>
                     <div className="w-12 text-right font-bold">
-                      {hero?.strength}/10
+                      {hero.strength}/10
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-24 text-sm font-medium">Inteligencia</div>
                     <div className="flex-1">
                       <Progress
-                        value={hero?.intelligence * 10}
+                        value={hero.intelligence * 10}
                         className="h-4"
                       />
                     </div>
                     <div className="w-12 text-right font-bold">
-                      {hero?.intelligence}/10
+                      {hero.intelligence}/10
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-24 text-sm font-medium">Velocidad</div>
                     <div className="flex-1">
-                      <Progress value={hero?.speed * 10} className="h-4" />
+                      <Progress value={hero.speed * 10} className="h-4" />
                     </div>
                     <div className="w-12 text-right font-bold">
-                      {hero?.speed}/10
+                      {hero.speed}/10
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-24 text-sm font-medium">Resistencia</div>
                     <div className="flex-1">
-                      <Progress value={hero?.durability * 10} className="h-4" />
+                      <Progress value={hero.durability * 10} className="h-4" />
                     </div>
                     <div className="w-12 text-right font-bold">
-                      {hero?.durability}/10
+                      {hero.durability}/10
                     </div>
                   </div>
                 </div>
@@ -273,7 +277,7 @@ export const HeroPage = () => {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {hero?.powers.map((power, index) => (
+                  {hero.powers.map((power, index) => (
                     <div
                       key={index}
                       className="bg-linear-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200"
@@ -307,7 +311,7 @@ export const HeroPage = () => {
                     <Users className="w-12 h-12 text-green-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700 mb-2">
-                    {hero?.team}
+                    {hero.team}
                   </h3>
                   <p className="text-gray-600">
                     Miembro activo del equipo de superhéroes más poderoso
@@ -326,26 +330,26 @@ export const HeroPage = () => {
                 <CardContent className="space-y-4">
                   <div className="flex justify-between items-center py-2 border-b">
                     <span className="text-gray-600">Nombre Real:</span>
-                    <span className="font-semibold">{hero?.name}</span>
+                    <span className="font-semibold">{hero.name}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
                     <span className="text-gray-600">Alias:</span>
-                    <span className="font-semibold">{hero?.alias}</span>
+                    <span className="font-semibold">{hero.alias}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
                     <span className="text-gray-600">Categoría:</span>
                     <Badge
-                      className={`${getCategoryColor(hero?.category)} text-white`}
+                      className={`${getCategoryColor(hero.category)} text-white`}
                     >
-                      {hero?.category}
+                      {hero.category}
                     </Badge>
                   </div>
                   <div className="flex justify-between items-center py-2">
                     <span className="text-gray-600">Estado:</span>
                     <Badge
-                      className={`${getStatusColor(hero?.status)} text-white`}
+                      className={`${getStatusColor(hero.status)} text-white`}
                     >
-                      {hero?.status}
+                      {hero.status}
                     </Badge>
                   </div>
                 </CardContent>
@@ -358,19 +362,19 @@ export const HeroPage = () => {
                 <CardContent className="space-y-4">
                   <div className="flex justify-between items-center py-2 border-b">
                     <span className="text-gray-600">Universo:</span>
-                    <span className="font-semibold">{hero?.universe}</span>
+                    <span className="font-semibold">{hero.universe}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
                     <span className="text-gray-600">Primera Aparición:</span>
                     <span className="font-semibold">
-                      {hero?.firstAppearance}
+                      {hero.firstAppearance}
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2">
                     <span className="text-gray-600">Años Activo:</span>
                     <span className="font-semibold">
                       {new Date().getFullYear() -
-                        Number.parseInt(hero?.firstAppearance)}{" "}
+                        Number.parseInt(hero.firstAppearance)}{" "}
                       años
                     </span>
                   </div>
