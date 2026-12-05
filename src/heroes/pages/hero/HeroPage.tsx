@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getHeroAction } from "@/heroes/actions/get-hero.action.ts";
+import { LoadingHero } from "./LoadingHero";
 
 export const HeroPage = () => {
   const { idSlug = "" } = useParams();
@@ -22,7 +23,7 @@ export const HeroPage = () => {
     return <Navigate to="/" />;
   }
   if (isLoading) {
-    return <h3>Cargando...</h3>;
+    return <LoadingHero />;
   }
 
   if (!hero) {

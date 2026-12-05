@@ -9,6 +9,8 @@ import { CustomBreadcrumbs } from "@/components/custom/CustomBreadcrumbs.tsx";
 import { useHeroSummary } from "@/heroes/hooks/useHeroSummary.tsx";
 import { usePaginatedHero } from "@/heroes/hooks/usePaginatedHero.tsx";
 import { FavoriteHeroContext } from "@/heroes/context/FavoriteHeroContext";
+import { LoadingHomePage } from "./LoadingHomePage";
+import { LoadingTabs } from "./LoadingTabs";
 
 export const HomePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -24,7 +26,11 @@ export const HomePage = () => {
     return validTabs.includes(activeTab) ? activeTab : "all";
   }, [activeTab]);
 
-  const { data: heroesResponse } = usePaginatedHero(+page, +limit, category);
+  const { data: heroesResponse, isLoading } = usePaginatedHero(
+    +page,
+    +limit,
+    category,
+  );
   const { data: summary } = useHeroSummary();
 
   return (
@@ -39,74 +45,90 @@ export const HomePage = () => {
         <HeroStats />
 
         <Tabs value={selectedTab} className="mb-8">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger
-              value="all"
-              onClick={() =>
-                setSearchParams((prev) => {
-                  prev.set("tab", "all");
-                  prev.set("category", "all");
-                  return prev;
-                })
-              }
-            >
-              All Characters ({summary?.totalHeroes})
-            </TabsTrigger>
-            <TabsTrigger
-              value="favorites"
-              className="flex items-center gap-2"
-              onClick={() =>
-                setSearchParams((prev) => {
-                  prev.set("tab", "favorites");
-                  return prev;
-                })
-              }
-            >
-              Favoritos ({favoriteCount})
-            </TabsTrigger>
-            <TabsTrigger
-              value="heroes"
-              onClick={() =>
-                setSearchParams((prev) => {
-                  prev.set("tab", "heroes");
-                  prev.set("page", "1");
-                  prev.set("category", "hero");
-                  return prev;
-                })
-              }
-            >
-              Heroes ({summary?.heroCount})
-            </TabsTrigger>
-            <TabsTrigger
-              value="villains"
-              // onClick={() => setSearchParams("?tab=villains")}>
-              onClick={() =>
-                setSearchParams((prev) => {
-                  prev.set("tab", "villains");
-                  prev.set("page", "1");
-                  prev.set("category", "villain");
-                  return prev;
-                })
-              }
-            >
-              Villains ({summary?.villainCount})
-            </TabsTrigger>
-          </TabsList>
+          {isLoading && !summary?.totalHeroes ? (
+            <LoadingTabs />
+          ) : (
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger
+                value="all"
+                onClick={() =>
+                  setSearchParams((prev) => {
+                    prev.set("tab", "all");
+                    prev.set("category", "all");
+                    return prev;
+                  })
+                }
+              >
+                All Characters ({summary?.totalHeroes})
+              </TabsTrigger>
+              <TabsTrigger
+                value="favorites"
+                className="flex items-center gap-2"
+                onClick={() =>
+                  setSearchParams((prev) => {
+                    prev.set("tab", "favorites");
+                    return prev;
+                  })
+                }
+              >
+                Favoritos ({favoriteCount})
+              </TabsTrigger>
+              <TabsTrigger
+                value="heroes"
+                onClick={() =>
+                  setSearchParams((prev) => {
+                    prev.set("tab", "heroes");
+                    prev.set("page", "1");
+                    prev.set("category", "hero");
+                    return prev;
+                  })
+                }
+              >
+                Heroes ({summary?.heroCount})
+              </TabsTrigger>
+              <TabsTrigger
+                value="villains"
+                // onClick={() => setSearchParams("?tab=villains")}>
+                onClick={() =>
+                  setSearchParams((prev) => {
+                    prev.set("tab", "villains");
+                    prev.set("page", "1");
+                    prev.set("category", "villain");
+                    return prev;
+                  })
+                }
+              >
+                Villains ({summary?.villainCount})
+              </TabsTrigger>
+            </TabsList>
+          )}
           <TabsContent value="all">
-            <h1>Todos los personajes</h1>
-            <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            {isLoading ? (
+              <LoadingHomePage />
+            ) : (
+              <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            )}
           </TabsContent>
           <TabsContent value="favorites">
-            <h1>Favoritos</h1>
-            <HeroGrid heroes={favorites ?? []} />
+            {isLoading ? (
+              <LoadingHomePage />
+            ) : (
+              <HeroGrid heroes={favorites ?? []} />
+            )}
           </TabsContent>
           <TabsContent value="heroes">
-            <h1>Heroes</h1>
-            <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            {isLoading ? (
+              <LoadingHomePage />
+            ) : (
+              <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            )}
           </TabsContent>
           <TabsContent value="villains">
-            <h1>Villanos</h1>
-            <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            {isLoading ? (
+              <LoadingHomePage />
+            ) : (
+              <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            )}
           </TabsContent>
         </Tabs>
 
