@@ -139,7 +139,7 @@ flowchart LR
 
 El comando de lint general también recorre los archivos compilados de `docs/`. Para revisar únicamente el código fuente, utiliza `npm run lint -- src`.
 
-Las pruebas existentes cubren acciones HTTP, hooks de consultas, contexto de favoritos, paginación, estadísticas, páginas y enrutamiento. Utilizan mocks para aislar las llamadas HTTP y snapshots en algunas vistas. El archivo `.env.test` define la URL de API utilizada en el entorno de pruebas.
+Las pruebas existentes cubren acciones HTTP, hooks de consultas, contexto de favoritos, paginación, estadísticas, páginas y enrutamiento. Combinan mocks de llamadas HTTP y snapshots con pruebas de detalle y resumen que realizan peticiones reales al backend. Para ejecutar la suite completa, inicia antes el backend en `http://localhost:3000`, como indica `.env.test`, con su catálogo inicial disponible.
 
 También existen scripts `test:ui` y `coverage`; requieren instalar los paquetes opcionales `@vitest/ui` y un proveedor de cobertura como `@vitest/coverage-v8`, respectivamente, con una versión compatible con Vitest. Esos paquetes no están declarados actualmente en `package.json`.
 
