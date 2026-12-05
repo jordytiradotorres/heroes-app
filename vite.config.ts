@@ -7,6 +7,10 @@ import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/heroes-app/",
+  build: {
+    outDir: "docs",
+  },
   plugins: [
     react(),
     tailwindcss(),

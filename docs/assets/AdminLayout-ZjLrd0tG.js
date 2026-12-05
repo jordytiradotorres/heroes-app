@@ -1,1 +1,0 @@
-import{B as e,r as t,t as n}from"./jsx-runtime-QL3LwZrc.js";var r=e(),i=n(),a=()=>{let e=(0,r.c)(1),n;return e[0]===Symbol.for(`react.memo_cache_sentinel`)?(n=(0,i.jsx)(`div`,{className:`bg-purple-400`,children:(0,i.jsx)(t,{})}),e[0]=n):n=e[0],n};export{a as default};
